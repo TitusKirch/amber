@@ -2,6 +2,18 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Agent instruction files
+
+`CLAUDE.md` and `AGENTS.md` are kept **byte-identical**. `CLAUDE.md` is what Claude Code reads; `AGENTS.md` is what vendor-neutral agent tools read — Codex, OpenCode, Cursor, Copilot, and whatever follows them. Two real files, deliberately not a symlink: not every tool resolves one.
+
+**After editing either file, copy it over the other — don't repeat the edit by hand:**
+
+```bash
+cp CLAUDE.md AGENTS.md   # or the reverse, whichever you just edited
+```
+
+Retyping a change is exactly how the two drift; one reflowed line or reworded clause is enough. `diff CLAUDE.md AGENTS.md` must print nothing. If it ever does, treat it as a defect and fix it by letting one file win wholesale — never by merging them.
+
 ## What this repo is
 
 `amber` is a **Git/GitHub backup tool**. It preserves not just git history but the full forge metadata that lives only on GitHub — issues, pull requests, releases, labels, milestones, and (as a stretch) wikis and discussions. The differentiator versus code-only mirroring (`git clone --mirror`, `gickup`, ad-hoc `gh repo clone` crons) is the metadata export; rewind.com's GitHub backup is the SaaS benchmark to clear.
@@ -38,11 +50,11 @@ There is no test suite yet. CI runs `pnpm lint` and `pnpm format` on PR. Add a t
 
 ## Tooling / conventions
 
-- **Node 24, pnpm 11.** Pinned via `.nvmrc`, `engines`, and `packageManager`. `.npmrc` enforces `minimumReleaseAge=4320` (3-day cooldown), `trustPolicy=no-downgrade`, isolated node-linker. Don't loosen these without reason.
+- **Node 24, pnpm 11.** Pinned via `.nvmrc`, `engines`, and `packageManager`. `pnpm-workspace.yaml` enforces `minimumReleaseAge=4320` (3-day cooldown), isolated node-linker. Don't loosen these without reason.
 - **oxc, not eslint/prettier.** Linting via `oxlint`, formatting via `oxfmt`. Configs live in `.oxlintrc.json` / `.oxfmtrc.json`. `oxlint` uses `unicorn` + `oxc` plugins; rules deliberately minimal.
 - **Husky hooks** (`.husky/pre-commit`, `.husky/commit-msg`) run `lint-staged` and `commitlint`. `lint-staged.config.js` excludes `README.md` (free-form prose) and `pnpm-lock.yaml`. `oxlint --fix --deny-warnings` then `oxfmt` on JS; `oxfmt` only on JSON/YAML/MD.
 - **Conventional Commits enforced** via `@commitlint/config-conventional`. Don't `--no-verify` unless explicitly asked.
-- **release-please** publishes releases. Files: `release-please-config.json`, `.release-please-manifest.json`, `.github/workflows/release-please.yml`. Config uses `release-type: simple`, `include-v-in-tag: true`, starting at `0.0.0`.
+- **release-please** publishes releases. Files: `release-please-config.json`, `.release-please-manifest.json`, `.github/workflows/release.yml`. Config uses `release-type: simple`, `include-v-in-tag: true`, starting at `0.0.0`.
 - **Workflows** use `actions/checkout@v6`, `actions/setup-node@v6`, `pnpm/action-setup@v6`, `github/codeql-action/{init,analyze}@v4`. Keep pinned to major versions; Dependabot bumps them monthly.
 - **CodeQL** scans `actions` + `javascript-typescript` with `security-extended,security-and-quality` queries, gated by path filters.
 - **Dependabot** groups all minor/patch updates per ecosystem into a single PR. Majors come as separate PRs.
