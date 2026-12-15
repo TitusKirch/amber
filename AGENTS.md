@@ -54,7 +54,7 @@ There is no test suite yet. CI runs `pnpm lint` and `pnpm format` on PR. Add a t
 - **oxc, not eslint/prettier.** Linting via `oxlint`, formatting via `oxfmt`. Configs live in `.oxlintrc.json` / `.oxfmtrc.json`. `oxlint` uses `unicorn` + `oxc` plugins; rules deliberately minimal.
 - **Husky hooks** (`.husky/pre-commit`, `.husky/commit-msg`) run `lint-staged` and `commitlint`. `lint-staged.config.js` excludes `README.md` (free-form prose) and `pnpm-lock.yaml`. `oxlint --fix --deny-warnings` then `oxfmt` on JS; `oxfmt` only on JSON/YAML/MD.
 - **Conventional Commits enforced** via `@commitlint/config-conventional`. Don't `--no-verify` unless explicitly asked.
-- **release-please** publishes releases. Files: `release-please-config.json`, `.release-please-manifest.json`, `.github/workflows/release-please.yml`. Config uses `release-type: simple`, `include-v-in-tag: true`, starting at `0.0.0`.
+- **release-please** publishes releases. Files: `release-please-config.json`, `.release-please-manifest.json`, `.github/workflows/release.yml`. Config uses `release-type: simple`, `include-v-in-tag: true`, starting at `0.0.0`.
 - **Workflows** use `actions/checkout@v6`, `actions/setup-node@v6`, `pnpm/action-setup@v6`, `github/codeql-action/{init,analyze}@v4`. Keep pinned to major versions; Dependabot bumps them monthly.
 - **CodeQL** scans `actions` + `javascript-typescript` with `security-extended,security-and-quality` queries, gated by path filters.
 - **Dependabot** groups all minor/patch updates per ecosystem into a single PR. Majors come as separate PRs.
